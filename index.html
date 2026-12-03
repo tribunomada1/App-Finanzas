@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mis Finanzas</title>
+<meta name="description" content="Registra tus ingresos y gastos en segundos y mira cuánto te queda de cada fuente.">
+<meta name="theme-color" content="#f3f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1512" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Finanzas">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <h1>Mis Finanzas</h1>
+    <div class="mes-nav" role="group" aria-label="Mes">
+      <button id="mesPrev" class="icon-btn" aria-label="Mes anterior">‹</button>
+      <span id="mesNombre" class="mes-nombre"></span>
+      <button id="mesNext" class="icon-btn" aria-label="Mes siguiente">›</button>
+    </div>
+  </header>
+
+  <section class="hero" aria-live="polite">
+    <div class="lbl">Saldo del mes</div>
+    <div id="saldo" class="big num">$0</div>
+    <div class="split">
+      <div><span class="lbl">Ingresos</span><span id="ing" class="num in">$0</span></div>
+      <div><span class="lbl">Gastos</span><span id="gas" class="num out">$0</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Por fuente</h2>
+    <div id="fuentes" class="rows"></div>
+  </section>
+
+  <section>
+    <h2>Gastos por concepto</h2>
+    <div id="conceptos" class="rows"></div>
+  </section>
+
+  <section>
+    <h2>Mes a mes</h2>
+    <div id="meses" class="rows"></div>
+  </section>
+
+  <section>
+    <h2>Movimientos</h2>
+    <p class="muted sm hint">Toca un movimiento para borrarlo.</p>
+    <ul id="movs" class="list"></ul>
+  </section>
+
+  <section class="ajustes">
+    <h2>Tus datos</h2>
+    <p class="muted sm">Tus movimientos se guardan solo en este iPhone. Descarga un respaldo de vez en cuando.</p>
+    <div class="bar">
+      <button id="btnExport" class="btn">Descargar respaldo</button>
+      <label class="btn">Importar archivo<input id="fileImport" type="file" accept=".csv,.txt,text/csv,text/plain"></label>
+    </div>
+  </section>
+</main>
+
+<nav class="acciones" aria-label="Registrar">
+  <button id="btnGasto" class="accion gasto">− Gasto</button>
+  <button id="btnIngreso" class="accion ingreso">+ Ingreso</button>
+</nav>
+
+<dialog id="hoja" class="hoja" aria-labelledby="hojaTitulo">
+  <form id="form" method="dialog" autocomplete="off">
+    <div class="hoja-top">
+      <h2 id="hojaTitulo">Nuevo gasto</h2>
+      <button type="button" id="cerrar" class="icon-btn" aria-label="Cerrar">✕</button>
+    </div>
+
+    <label class="campo">
+      <span id="lblMonto" class="lbl">¿Cuánto gastaste?</span>
+      <span class="monto-wrap"><span class="peso">$</span><input id="monto" class="monto num" inputmode="numeric" placeholder="0" required></span>
+    </label>
+
+    <div id="bloqueConcepto" class="campo">
+      <label for="concepto" class="lbl">¿En qué?</label>
+      <input id="concepto" class="txt" list="sugerencias" placeholder="retiro, mercado, arriendo…" enterkeyhint="done">
+      <datalist id="sugerencias"></datalist>
+      <div id="chipsConcepto" class="chips"></div>
+    </div>
+
+    <fieldset class="campo">
+      <legend id="lblFuente" class="lbl">¿De dónde salió?</legend>
+      <div class="seg" id="seg">
+        <label><input type="radio" name="fuente" value="Salario" checked><span>Salario</span></label>
+        <label><input type="radio" name="fuente" value="Nómada"><span>Nómada</span></label>
+        <label><input type="radio" name="fuente" value="Extras"><span>Extras</span></label>
+      </div>
+    </fieldset>
+
+    <details class="campo">
+      <summary class="muted sm">Fecha: <span id="fechaResumen">ahora</span></summary>
+      <input id="fecha" type="datetime-local" class="txt">
+    </details>
+
+    <button id="guardar" type="submit" class="guardar">Guardar gasto</button>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" hidden><span id="toastMsg"></span><button id="toastAccion" type="button" hidden></button></div>
+
+<script src="app.js"></script>
+</body>
+</html>
