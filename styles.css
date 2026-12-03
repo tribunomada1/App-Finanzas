@@ -134,3 +134,11 @@ details .txt{margin-top:8px}
 .colores i{width:40px;height:40px;border-radius:50%;background:var(--sw);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
 .colores input:checked+i{box-shadow:0 0 0 2px var(--fg)}
 .colores input:focus-visible+i{outline:2px solid var(--fg);outline-offset:3px}
+
+/* El color elegido tiñe toda la app: fondo, títulos y la tarjeta del saldo */
+:root{--bg:color-mix(in srgb,var(--accent) 9%,#f6f7f5)}
+@media (prefers-color-scheme:dark){:root{--bg:color-mix(in srgb,var(--accent) 10%,#0c0f0d)}}
+h1,h2{color:var(--accent)}
+.hero{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.hero .lbl{color:inherit;opacity:.75}
+.hero .in,.hero .out,.hero .big.out{color:inherit}

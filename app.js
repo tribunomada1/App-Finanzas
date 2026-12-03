@@ -289,6 +289,7 @@ window.addEventListener("hashchange", revisarHash);
     const v = e.target.value;
     if (v === "verde") delete document.documentElement.dataset.color; else document.documentElement.dataset.color = v;
     try { localStorage.setItem("mis-finanzas:color", v); } catch {}
+    aviso("Color cambiado a " + e.target.closest("label").textContent.trim());
   });
 })();
 
