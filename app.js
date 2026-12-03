@@ -280,6 +280,18 @@ function revisarHash() {
 }
 window.addEventListener("hashchange", revisarHash);
 
+/* ---------- Color de la app ---------- */
+(() => {
+  let c = "verde";
+  try { c = localStorage.getItem("mis-finanzas:color") || "verde"; } catch {}
+  const r = document.querySelector(`#colores input[value="${c}"]`); if (r) r.checked = true;
+  $("colores").addEventListener("change", e => {
+    const v = e.target.value;
+    if (v === "verde") delete document.documentElement.dataset.color; else document.documentElement.dataset.color = v;
+    try { localStorage.setItem("mis-finanzas:color", v); } catch {}
+  });
+})();
+
 /* ---------- Arranque ---------- */
 pintar();
 revisarHash();

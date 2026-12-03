@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="styles.css">
+<script>try{var c=localStorage.getItem("mis-finanzas:color");if(c&&c!=="verde")document.documentElement.dataset.color=c}catch(e){}</script>
 </head>
 <body>
 <main class="wrap">
@@ -57,6 +58,18 @@
     <h2>Movimientos</h2>
     <p class="muted sm hint">Toca un movimiento para borrarlo.</p>
     <ul id="movs" class="list"></ul>
+  </section>
+
+  <section>
+    <h2>Color de la app</h2>
+    <div class="colores" id="colores" role="radiogroup" aria-label="Color de la app">
+      <label><input type="radio" name="color" value="verde" checked><i style="--sw:#1f6f54"></i>Verde</label>
+      <label><input type="radio" name="color" value="azul"><i style="--sw:#2459c9"></i>Azul</label>
+      <label><input type="radio" name="color" value="morado"><i style="--sw:#6b3fc4"></i>Morado</label>
+      <label><input type="radio" name="color" value="rosa"><i style="--sw:#c0336f"></i>Rosa</label>
+      <label><input type="radio" name="color" value="naranja"><i style="--sw:#c25a12"></i>Naranja</label>
+      <label><input type="radio" name="color" value="grafito"><i style="--sw:#2f3a35"></i>Grafito</label>
+    </div>
   </section>
 
   <section class="ajustes">
