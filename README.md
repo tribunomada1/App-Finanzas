@@ -8,7 +8,7 @@ App web para registrar ingresos y gastos en segundos desde el iPhone y ver cuán
 - **Registrar un ingreso:** monto y de dónde vino.
 - **Resumen del mes:** saldo, ingresos, gastos y, por cada fuente, cuánto entró, cuánto se gastó y cuánto queda.
 - **Gastos por concepto**, **mes a mes** y la lista de **movimientos**. Para borrar uno, se toca.
-- **Importar** el archivo `finanzas.csv` que llenaban los atajos de iPhone.
+- **Actualizar desde `finanzas.csv`**: lee el archivo que llenan los atajos GASTO e INGRESO del Centro de Control. Cada vez que se carga reemplaza lo importado antes, así que también se reflejan los registros borrados con el atajo BORRAR. Lo registrado dentro de la app se conserva.
 - **Descargar respaldo** en CSV, con el mismo formato.
 - Funciona **sin internet** y se instala en la pantalla de inicio.
 

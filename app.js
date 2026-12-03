@@ -210,7 +210,7 @@ $("form").addEventListener("submit", e => {
   const g = tipoHoja === "gasto";
   const fuente = hoja.querySelector("input[name=fuente]:checked").value;
   const fecha = ($("fecha").value || ahoraLocal()).replace("T", " ");
-  movs.push({ id: nuevoId(), fecha, gasto: g, monto: valor, concepto: g ? ($("concepto").value.trim().toLowerCase() || "gasto general") : "", fuente });
+  movs.push({ id: nuevoId(), origen: "app", fecha, gasto: g, monto: valor, concepto: g ? ($("concepto").value.trim().toLowerCase() || "gasto general") : "", fuente });
   try { localStorage.setItem("mis-finanzas:fuente:" + tipoHoja, fuente); } catch {}
   guardarTodo();
   mesActual = fecha.slice(0, 7);
@@ -242,17 +242,20 @@ $("btnExport").addEventListener("click", async () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 });
 
+// El archivo de los atajos es la fuente de verdad para lo que viene de ahí:
+// cada vez que se carga, reemplaza lo importado antes (así también se reflejan los borrados con BORRAR).
+// Lo que se registró dentro de la app se conserva.
 $("fileImport").addEventListener("change", e => {
   const f = e.target.files[0]; if (!f) return;
   const r = new FileReader();
   r.onload = () => {
-    const nuevos = parsear(String(r.result));
-    if (!nuevos.length) { aviso("No encontré movimientos en ese archivo"); return; }
-    const vistos = new Set(movs.map(firma));
-    let n = 0;
-    for (const d of nuevos) if (!vistos.has(firma(d))) { movs.push({ id: nuevoId(), ...d }); vistos.add(firma(d)); n++; }
-    guardarTodo(); pintar();
-    aviso(n ? `Importados ${n} movimientos` : "Ya tenías todos esos movimientos");
+    const delArchivo = parsear(String(r.result));
+    if (!delArchivo.length) { aviso("No encontré movimientos en ese archivo"); return; }
+    const firmas = new Set(delArchivo.map(firma));
+    movs = movs.filter(d => d.origen === "app" || (d.origen !== "archivo" && !firmas.has(firma(d))));
+    for (const d of delArchivo) movs.push({ id: nuevoId(), origen: "archivo", ...d });
+    guardarTodo(); abierto = null; pintar();
+    aviso(`Actualizado: ${delArchivo.length} movimientos del archivo`);
   };
   r.readAsText(f);
   e.target.value = "";

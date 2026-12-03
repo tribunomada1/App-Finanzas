@@ -21,6 +21,7 @@
 <main class="wrap">
   <header class="top">
     <h1>Mis Finanzas</h1>
+    <label for="fileImport" class="btn primario">↻ Actualizar</label>
     <div class="mes-nav" role="group" aria-label="Mes">
       <button id="mesPrev" class="icon-btn" aria-label="Mes anterior">‹</button>
       <span id="mesNombre" class="mes-nombre"></span>
@@ -60,10 +61,10 @@
 
   <section class="ajustes">
     <h2>Tus datos</h2>
-    <p class="muted sm">Tus movimientos se guardan solo en este iPhone. Descarga un respaldo de vez en cuando.</p>
+    <p class="muted sm">¿Registras con los botones del Centro de Control? Toca <b>Actualizar desde finanzas.csv</b> para traer lo último. Todo se guarda solo en este iPhone.</p>
     <div class="bar">
+      <label class="btn primario">Actualizar desde finanzas.csv<input id="fileImport" type="file" accept=".csv,.txt,text/csv,text/plain"></label>
       <button id="btnExport" class="btn">Descargar respaldo</button>
-      <label class="btn">Importar archivo<input id="fileImport" type="file" accept=".csv,.txt,text/csv,text/plain"></label>
     </div>
   </section>
 </main>

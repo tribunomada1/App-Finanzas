@@ -64,6 +64,7 @@ ul.list li:last-child{border-bottom:0}
 
 .bar{display:flex;flex-wrap:wrap;gap:8px}
 .btn{position:relative;font:600 14px var(--body);border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:11px 14px;cursor:pointer}
+.btn.primario{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
 button:focus-visible,.btn:focus-within,.icon-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
